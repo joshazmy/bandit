@@ -6,6 +6,8 @@ safestring.SafeText('<b>secure</b>')
 safestring.SafeUnicode('<b>secure</b>')
 safestring.SafeString('<b>secure</b>')
 safestring.SafeBytes('<b>secure</b>')
+safestring.mark_safe(s='<b>secure</b>')
+safestring.SafeString()
 
 my_secure_str = '<b>Hello World</b>'
 safestring.mark_safe(my_secure_str)

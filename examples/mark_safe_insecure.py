@@ -165,3 +165,7 @@ def test_insecure_tuple_assign():
     )
     text, url = choice(HTML_CHOICES)
     safestring.mark_safe('<a href="{0}">{1}</a>'.format(url, text))
+
+
+def test_insecure_keyword_arg(str_arg):
+    safestring.mark_safe(s=str_arg)

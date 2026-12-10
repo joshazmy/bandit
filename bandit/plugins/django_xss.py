@@ -191,9 +191,8 @@ def transform2call(var):
             return new_call
 
 
-def check_risk(node):
+def check_risk(node, xss_var):
     description = "Potential XSS on mark_safe function."
-    xss_var = node.args[0]
 
     secure = False
 
@@ -280,8 +279,17 @@ def django_mark_safe(context):
             "SafeBytes",
         ]
         if context.call_function_name in affected_functions:
-            xss = context.node.args[0]
+            if context.node.args:
+                xss = context.node.args[0]
+            else:
+                # mark_safe(s=...) passes the string as a keyword argument
+                xss = None
+                for kw in context.node.keywords:
+                    if kw.arg == "s":
+                        xss = kw.value
+                if xss is None:
+                    return
             if not (
                 isinstance(xss, ast.Constant) and isinstance(xss.value, str)
             ):
-                return check_risk(context.node)
+                return check_risk(context.node, xss)
