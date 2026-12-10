@@ -75,7 +75,10 @@ class DeepAssignation:
             ):
                 pos = 0
                 for name in target.elts:
-                    if name.id == self.var_name.id:
+                    if (
+                        isinstance(name, ast.Name)
+                        and name.id == self.var_name.id
+                    ):
                         assigned = node.value.elts[pos]
                         break
                     pos += 1
