@@ -70,6 +70,20 @@ class TestInit(testtools.TestCase):
         )
 
 
+class TestNonDictYaml(testtools.TestCase):
+    def test_non_dict_root_rejected(self):
+        for content in ("", "just a scalar", "- profiles\n- other"):
+            f = self.useFixture(TempFile(content))
+            e = self.assertRaises(
+                utils.ConfigError, config.BanditConfig, f.name
+            )
+            self.assertIn("Error parsing file.", e.message)
+
+    def test_empty_dict_valid(self):
+        f = self.useFixture(TempFile("{}"))
+        config.BanditConfig(f.name)
+
+
 class TestGetOption(testtools.TestCase):
     def setUp(self):
         super().setUp()
